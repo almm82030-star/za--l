@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>النظام المالي واللوجستي المتكامل</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3f37c9;
+            --success: #4cc9f0;
+            --info: #4895ef;
+            --warning: #f72585;
+            --danger: #e63946;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --sidebar: #2c3e50;
+            --sidebar-hover: #34495e;
+            --card-bg: #ffffff;
+            --text: #333333;
+            --border: #e0e0e0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fb;
+            color: var(--text);
+            direction: rtl;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* الشريط الجانبي */
+        .sidebar {
+            width: 260px;
+            background: linear-gradient(180deg, var(--sidebar) 0%, #1a2530 100%);
+            color: white;
+            transition: all 0.3s;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+            z-index: 100;
+        }
+
+        .sidebar-header {
+            padding: 20px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .sidebar-header h2 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .sidebar-header p {
+            font-size: 0.85rem;
+            opacity: 0.8;
+        }
+
+        .sidebar-menu {
+            padding: 15px 0;
+        }
+
+        .menu-item {
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-right: 3px solid transparent;
+        }
+
+        .menu-item:hover, .menu-item.active {
+            background-color: var(--sidebar-hover);
+            border-right: 3px solid var(--success);
+        }
+
+        .menu-item i {
+            width: 20px;
+            text-align: center;
+        }
+
+        /* المحتوى الرئيسي */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .top-bar {
+            background-color: white;
+            padding: 15px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            z-index: 99;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            background: var(--light);
+            border-radius: 30px;
+            padding: 8px 15px;
+            width: 300px;
+        }
+
+        .search-box input {
+            border: none;
+            background: transparent;
+            outline: none;
+            width: 100%;
+            margin-right: 10px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--primary), var(--success));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .content {
+            padding: 25px;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .page-title {
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .page-title h1 {
+            font-size: 1.8rem;
+            color: var(--dark);
+        }
+
+        /* البطاقات */
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            padding: 20px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-top: 4px solid var(--primary);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .card-title {
+            font-size: 1rem;
+            color: var(--dark);
+            font-weight: 600;
+        }
+
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .card-content h3 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .card-content p {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        /* الجداول */
+        .table-container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        .table-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .table-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: right;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover {
+            background-color: #f8f9fa;
+        }
+
+        .status {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .status-active {
+            background: #e7f7ef;
+            color: #1ea64b;
+        }
+
+        .status-pending {
+            background: #fff4e6;
+            color: #f57c00;
+        }
+
+        .status-inactive {
+            background: #fde8e8;
+            color: #e53e3e;
+        }
+
+        /* الأزرار */
+        .btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #3ab0d5;
+            transform: translateY(-2px);
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #c53030;
+            transform: translateY(-2px);
+        }
+
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 0.85rem;
+        }
+
+        /* صفحات المحتوى */
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* الرسم البياني البسيط */
+        .chart-container {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+        }
+
+        .chart-placeholder {
+            height: 300px;
+            background: linear-gradient(180deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #6c757d;
+            font-size: 1.1rem;
+        }
+
+        /* الألوان الخاصة بالبطاقات */
+        .card-project { border-top-color: #4361ee; }
+        .card-employee { border-top-color: #3a0ca3; }
+        .card-vehicle { border-top-color: #7209b7; }
+        .card-petrol { border-top-color: #f72585; }
+        .card-advance { border-top-color: #4cc9f0; }
+        .card-task { border-top-color: #4895ef; }
+        .card-finance { border-top-color: #560bad; }
+
+        .icon-project { background: #4361ee; }
+        .icon-employee { background: #3a0ca3; }
+        .icon-vehicle { background: #7209b7; }
+        .icon-petrol { background: #f72585; }
+        .icon-advance { background: #4cc9f0; }
+        .icon-task { background: #4895ef; }
+        .icon-finance { background: #560bad; }
+
+        /* النماذج */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-body {
+            padding: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        /* تبويبات المحاسبة */
+        .accounting-tabs {
+            display: flex;
+            background: white;
+            border-radius: 12px 12px 0 0;
+            overflow: hidden;
+        }
+
+        .accounting-tab {
+            padding: 15px 25px;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .accounting-tab.active {
+            border-bottom: 3px solid var(--primary);
+            background: #f8f9fa;
+        }
+
+        .accounting-content {
+            display: none;
+            padding: 20px;
+            background: white;
+            border-radius: 0 0 12px 12px;
+        }
+
+        .accounting-content.active {
+            display: block;
+        }
+
+        /* التكامل بين الدفاتر */
+        .integration-steps {
+            display: flex;
+            justify-content: space-between;
+            margin: 30px 0;
+            position: relative;
+        }
+
+        .integration-steps::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--primary);
+            z-index: 1;
+        }
+
+        .integration-step {
+            background: white;
+            padding: 15px;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            z-index: 2;
+            position: relative;
+        }
+
+        .integration-step i {
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        .integration-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+        }
+
+        .integration-label {
+            text-align: center;
+            width: 60px;
+            font-size: 0.8rem;
+            color: var(--dark);
+        }
+
+        /* التكيف مع الشاشات الصغيرة */
+        @media (max-width: 992px) {
+            .sidebar {
+                width: 70px;
+            }
+            .sidebar-header h2 span, .sidebar-header p, .menu-item span {
+                display: none;
+            }
+            .menu-item {
+                justify-content: center;
+                padding: 15px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .cards-container {
+                grid-template-columns: 1fr;
+            }
+            .search-box {
+                width: 200px;
+            }
+            .table-header {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+            .integration-steps {
+                flex-direction: column;
+                align-items: center;
+                gap: 20px;
+            }
+            .integration-steps::before {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- الشريط الجانبي -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-truck"></i> <span>النظام اللوجستي</span></h2>
+                <p>إدارة متكاملة للشركات</p>
+            </div>
+            <div class="sidebar-menu">
+                <div class="menu-item active" data-page="dashboard">
+                    <i class="fas fa-home"></i>
+                    <span>لوحة التحكم</span>
+                </div>
+                <div class="menu-item" data-page="projects">
+                    <i class="fas fa-project-diagram"></i>
+                    <span>المشاريع</span>
+                </div>
+                <div class="menu-item" data-page="employees">
+                    <i class="fas fa-users"></i>
+                    <span>الموظفين والمناديب</span>
+                </div>
+                <div class="menu-item" data-page="vehicles">
+                    <i class="fas fa-car"></i>
+                    <span>الأسطول والمركبات</span>
+                </div>
+                <div class="menu-item" data-page="petrol">
+                    <i class="fas fa-gas-pump"></i>
+                    <span>شرائح البترول</span>
+                </div>
+                <div class="menu-item" data-page="advances">
+                    <i class="fas fa-hand-holding-usd"></i>
+                    <span>إدارة السلفيات</span>
+                </div>
+                <div class="menu-item" data-page="accounting">
+                    <i class="fas fa-calculator"></i>
+                    <span>النظام المحاسبي</span>
+                </div>
+                <div class="menu-item" data-page="tasks">
+                    <i class="fas fa-tasks"></i>
+                    <span>المهام والتذكيرات</span>
+                </div>
+                <div class="menu-item" data-page="reports">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>التقارير</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- المحتوى الرئيسي -->
+        <div class="main-content">
+            <div class="top-bar">
+                <div class="search-box">
+                    <input type="text" placeholder="ابحث في النظام...">
+                    <i class="fas fa-search"></i>
+                </div>
+                <div class="user-info">
+                    <div class="notifications">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <div class="user-avatar">مد</div>
+                    <div class="user-details">
+                        <div class="user-name">مدير النظام</div>
+                        <div class="user-role">مسؤول</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content">
+                <!-- صفحة لوحة التحكم -->
+                <div id="dashboard" class="page active">
+                    <div class="page-title">
+                        <h1>لوحة التحكم الرئيسية</h1>
+                        <div class="date">السبت، 18 أكتوبر 2025</div>
+                    </div>
+
+                    <div class="cards-container">
+                        <div class="card card-project">
+                            <div class="card-header">
+                                <div class="card-title">المشاريع النشطة</div>
+                                <div class="card-icon icon-project">
+                                    <i class="fas fa-project-diagram"></i>
+                                </div>
+                            </div>
+                            <div class="card-content">
+                                <h3>11</h3>
+                                <p>مشروع نشط في النظام</p>
+                            </div>
+                        </div>
+
+                        <div class="card card-employee">
+                            <div class="card-header">
+                                <div class="card-title">الموظفين والمناديب</div>
+                                <div class="card-icon icon-employee">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                            </div>
+                            <div class="card-content">
+                                <h3>47</h3>
+                                <p>مندوب وموظف مسجل</p>
+                            </div>
+                        </div>
+
+                        <div class="card card-vehicle">
+                            <div class="card-header">
+                                <div class="card-title">الأسطول والمركبات</div>
+                                <div class="card-icon icon-vehicle">
+                                    <i class="fas fa-car"></i>
+                                </div>
+                            </div>
+                            <div class="card-content">
+                                <h3>28</h3>
+                                <p>مركبة في الخدمة</p>
+                            </div>
+                        </div>
+
+                        <div class="card card-petrol">
+                            <div class="card-header">
+                                <div class="card-title">شرائح البترول</div>
+                                <div class="card-icon icon-petrol">
+                                    <i class="fas fa-gas-pump"></i>
+                                </div>
+                            </div>
+                            <div class="card-content">
+                                <h3>35</h3>
+                                <p>شريحة بترول نشطة</p>
+                            </div>
+                        </div>
+
+                        <div class="card card-advance">
+                            <div class="card-header">
+                                <div class="card-title">السلفيات النشطة</div>
+                                <div class="card-icon icon-advance">
+                                    <i class="fas fa-hand-holding-usd"></i>
+                                </div>
+                            </div>
+                            <div class="card-content">
+                                <h3>18</h3>
+                                <p>سلفية قيد التسوية</p>
+                            </div>
+                        </div>
+
+                        <div class="card card-task">
+                            <div class="card-header">
+                                <div class="card-title">المهام العاجلة</div>
+                                <div class="card-icon icon-task">
+                                    <i class="fas fa-tasks"></i>
+                                </div>
+                            </div>
+                            <div class="card-content">
+                                <h3>7</h3>
+                                <p>مهمة عاجلة هذا الأسبوع</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="chart-container">
+                        <h3>الإيرادات والمصروفات - آخر 6 أشهر</h3>
+                        <div class="chart-placeholder">
+                            رسم بياني للإيرادات والمصروفات
+                        </div>
+                    </div>
+
+                    <div class="table-container">
+                        <div class="table-header">
+                            <div class="table-title">آخر المهام العاجلة</div>
+                            <button class="btn btn-primary" id="addTaskBtn"><i class="fas fa-plus"></i> مهمة جديدة</button>
+                        </div>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>المهمة</th>
+                                    <th>المسؤول</th>
+                                    <th>الموعد النهائي</th>
+                                    <th>الحالة</th>
+                                    <th>الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>تقرير المصروفات الشهرية</td>
+                                    <td>أحمد محمد</td>
+                                    <td>20/10/2025</td>
+                                    <td><span class="status status-pending">قيد التنفيذ</span></td>
+                                    <td>
+                                        <button class="btn btn-primary btn-sm edit-task"><i class="fas fa-edit"></i></button>
+                                        <button class="btn btn-danger btn-sm delete-task"><i class="fas fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>مراجعة عقود الإيجار</td>
+                                    <td>محمد علي</td>
+                                    <td>18/10/2025</td>
+                                    <td><span class="status status-active">نشط</span></td>
+                                    <td>
+                                        <button class="btn btn-primary btn-sm edit-task"><i class="fas fa-edit"></i></button>
+                                        <button class="btn btn-danger btn-sm delete-task"><i class="fas fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>تسوية سلفيات المناديب</td>
+                                    <td>خالد سعد</td>
+                                    <td>15/10/2025</td>
+                                    <td><span class="status status-active">نشط</span></td>
+                                    <td>
+                                        <button class="btn btn-primary btn-sm edit-task"><i class="fas fa-edit"></i></button>
+                                        <button class="btn btn-danger btn-sm delete-task"><i class="fas fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- صفحة المشاريع -->
+                <div id="projects" class="page">
+                    <div class="page-title">
+                        <h1>إدارة المشاريع</h1>
+                        <button class="btn btn-primary" id="addProjectBtn"><i class="fas fa-plus"></i> إضافة مشروع</button>
+                    </div>
+                    
+                    <div class="table-container">
+                        <div class="table-header">
+                            <div class="table-title">قائمة المشاريع النشطة</div>
+                            <div class="table-actions">
+                                <button class="btn btn-success" id="exportProjectsBtn"><i class="fas fa-file-export"></i> تصدير</button>
+                            </div>
+                        </div>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>اسم المشروع</th>
+                                    <th>الكود</th>
+                                    <th>مدير المشروع</th>
+                                    <th>عدد المناديب</th>
+                                    <th>عدد المركبات</th>
+                                    <th>الحالة</th>
+                                    <th>الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>نون</td>
+                                    <td>NOON</td>
+                                    <td>أحمد محمد</td>
+                                    <td>8</td>
+                                    <td>5</td>
+                                    <td><span class="status status-active">نشط</span></td>
+                                    <td>
+                                        <button class="btn btn-primary btn-sm edit-project"><i class="fas fa-edit"></i></button>
+                                        <button class="btn btn-danger btn-sm delete-project"><i class="fas fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>كيتا</td>
+                                    <td>KITA</td>
+                                    <td>محمد علي</td>
+                                    <td>6</td>
+                                    <td>4</td>
+                                    <td><span class="status status-active">نشط</span></td>
+                                    <td>
+                                        <button class="btn btn-primary btn-sm edit-project"><i class="fas fa-edit"></i></button>
+                                        <button class="btn btn-danger btn-sm delete-project"><i class="fas fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>فيديكس</td>
+                                    <td>FEDEX</td>
+                                    <td>خالد سعد</td>
+                                    <td>5</td>
+                                    <td>3</td>
+                                    <td><span class="status status-active">نشط</span></td>
+                                    <td>
+                                        <button class="btn btn-primary btn-sm edit-project"><i class="fas fa-edit"></i></button>
+                                        <button class="btn btn-danger btn-sm delete-project"><i class="fas fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- صفحة النظام المحاسبي -->
+                <div id="accounting" class="page">
+                    <div class="page-title">
+                        <h1>النظام المحاسبي المتكامل</h1>
+                        <button class="btn btn-primary" id="addJournalEntryBtn"><i class="fas fa-plus"></i> قيد جديد</button>
+                    </div>
+
+                    <!-- تبويبات المحاسبة -->
+                    <div class="accounting-tabs">
+                        <div class="accounting-tab active" data-tab="journal">دفتر اليومية</div>
+                        <div class="accounting-tab" data-tab="ledger">دفتر الأستاذ</div>
+                        <div class="accounting-tab" data-tab="trial-balance">ميزان المراجعة</div>
+                        <div class="accounting-tab" data-tab="integration">التكامل بين الدفاتر</div>
+                    </div>
+
+                    <!-- محتوى دفتر اليومية -->
+                    <div class="accounting-content active" id="journal-content">
+                        <div class="table-container">
+                            <div class="table-header">
+                                <div class="table-title">دفتر قيد اليومية</div>
+                                <div class="table-actions">
+                                    <button class="btn btn-success" id="exportJournalBtn"><i class="fas fa-file-export"></i> تصدير</button>
+                                </div>
+                            </div>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>رقم القيد</th>
+                                        <th>التاريخ</th>
+                                        <th>الوصف</th>
+                                        <th>المدين</th>
+                                        <th>الدائن</th>
+                                        <th>المشروع</th>
+                                        <th>الإجراءات</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>J-2025-001</td>
+                                        <td>18/10/2025</td>
+                                        <td>صرف رواتب شهر أكتوبر</td>
+                                        <td>120,000</td>
+                                        <td>120,000</td>
+                                        <td>نون</td>
+                                        <td>
+                                            <button class="btn btn-primary btn-sm edit-journal"><i class="fas fa-edit"></i></button>
+                                            <button class="btn btn-danger btn-sm delete-journal"><i class="fas fa-trash"></i></button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>J-2025-002</td>
+                                        <td>17/10/2025</td>
+                                        <td>شراء وقود للمركبات</td>
+                                        <td>45,000</td>
+                                        <td>45,000</td>
+                                        <td>كيتا</td>
+                                        <td>
+                                            <button class="btn btn-primary btn-sm edit-journal"><i class="fas fa-edit"></i></button>
+                                            <button class="btn btn-danger btn-sm delete-journal"><i class="fas fa-trash"></i></button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>J-2025-003</td>
+                                        <td>16/10/2025</td>
+                                        <td>إيرادات توصيل شهرية</td>
+                                        <td>350,000</td>
+                                        <td>350,000</td>
+                                        <td>فيديكس</td>
+                                        <td>
+                                            <button class="btn btn-primary btn-sm edit-journal"><i class="fas fa-edit"></i></button>
+                                            <button class="btn btn-danger btn-sm delete-journal"><i class="fas fa-trash"></i></button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- محتوى دفتر الأستاذ -->
+                    <div class="accounting-content" id="ledger-content">
+                        <div class="table-container">
+                            <div class="table-header">
+                                <div class="table-title">دفتر الأستاذ - أرصدة الحسابات</div>
+                                <div class="table-actions">
+                                    <button class="btn btn-success" id="exportLedgerBtn"><i class="fas fa-file-export"></i> تصدير</button>
+                                </div>
+                            </div>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>رقم الحساب</th>
+                                        <th>اسم الحساب</th>
+                                        <th>المدين</th>
+                                        <th>الدائن</th>
+                                        <th>الرصيد</th>
+                                        <th>نوع الرصيد</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>101</td>
+                                        <td>النقدية</td>
+                                        <td>250,000</td>
+                                        <td>180,000</td>
+                                        <td>70,000</td>
+                                        <td><span class="status status-active">مدين</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>201</td>
+                                        <td>الذمم المدينة</td>
+                                        <td>120,000</td>
+                                        <td>80,000</td>
+                                        <td>40,000</td>
+                                        <td><span class="status status-active">مدين</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>301</td>
+                                        <td>إيرادات التوصيل</td>
+                                        <td>0</td>
+                                        <td>650,000</td>
+                                        <td>650,000</td>
+                                        <td><span class="status status-pending">دائن</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>401</td>
+                                        <td>مصاريف رواتب</td>
+                                        <td>320,000</td>
+                                        <td>0</td>
+                                        <td>320,000</td>
+                                        <td><span class="status status-active">مدين</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- محتوى ميزان المراجعة -->
+                    <div class="accounting-content" id="trial-balance-content">
+                        <div class="table-container">
+                            <div class="table-header">
+                                <div class="table-title">ميزان المراجعة - أكتوبر 2025</div>
+                                <div class="table-actions">
+                                    <button class="btn btn-success" id="exportTrialBalanceBtn"><i class="fas fa-file-export"></i> تصدير</button>
+                                </div>
+                            </div>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>رقم الحساب</th>
+                                        <th>اسم الحساب</th>
+                                        <th>مجموع المدين</th>
+                                        <th>مجموع الدائن</th>
+                                        <th>الفرق</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>101</td>
+                                        <td>النقدية</td>
+                                        <td>250,000</td>
+                                        <td>180,000</td>
+                                        <td>70,000</td>
+                                    </tr>
+                                    <tr>
+                                        <td>201</td>
+                                        <td>الذمم المدينة</td>
+                                        <td>120,000</td>
+                                        <td>80,000</td>
+                                        <td>40,000</td>
+                                    </tr>
+                                    <tr>
+                                        <td>301</td>
+                                        <td>إيرادات التوصيل</td>
+                                        <td>0</td>
+                                        <td>650,000</td>
+                                        <td>650,000</td>
+                                    </tr>
+                                    <tr>
+                                        <td>401</td>
+                                        <td>مصاريف رواتب</td>
+                                        <td>320,000</td>
+                                        <td>0</td>
+                                        <td>320,000</td>
+                                    </tr>
+                                    <tr style="background-color: #f8f9fa; font-weight: bold;">
+                                        <td colspan="2">الإجمالي</td>
+                                        <td>690,000</td>
+                                        <td>910,000</td>
+                                        <td>220,000</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- محتوى التكامل بين الدفاتر -->
+                    <div class="accounting-content" id="integration-content">
+                        <div class="integration-steps">
+                            <div class="integration-step">
+                                <i class="fas fa-book"></i>
+                            </div>
+                            <div class="integration-step">
+                                <i class="fas fa-arrow-right"></i>
+                            </div>
+                            <div class="integration-step">
+                                <i class="fas fa-file-invoice"></i>
+                            </div>
+                            <div class="integration-step">
+                                <i class="fas fa-arrow-right"></i>
+                            </div>
+                            <div class="integration-step">
+                                <i class="fas fa-balance-scale"></i>
+                            </div>
+                            <div class="integration-step">
+                                <i class="fas fa-arrow-right"></i>
+                            </div>
+                            <div class="integration-step">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                        </div>
+                        <div class="integration-labels">
+                            <div class="integration-label">دفتر اليومية</div>
+                            <div class="integration-label"></div>
+                            <div class="integration-label">دفتر الأستاذ</div>
+                            <div class="integration-label"></div>
+                            <div class="integration-label">ميزان المراجعة</div>
+                            <div class="integration-label"></div>
+                            <div class="integration-label">القوائم المالية</div>
+                        </div>
+
+                        <div class="table-container" style="margin-top: 30px;">
+                            <div class="table-header">
+                                <div class="table-title">سجل التكامل بين الدفاتر</div>
+                            </div>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>العملية</th>
+                                        <th>المصدر</th>
+                                        <th>الهدف</th>
+                                        <th>الحالة</th>
+                                        <th>التاريخ</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>تحويل قيود اليومية للأستاذ</td>
+                                        <td>دفتر اليومية</td>
+                                        <td>دفتر الأستاذ</td>
+                                        <td><span class="status status-active">مكتمل</span></td>
+                                        <td>18/10/2025</td>
+                                    </tr>
+                                    <tr>
+                                        <td>تحديث ميزان المراجعة</td>
+                                        <td>دفتر الأستاذ</td>
+                                        <td>ميزان المراجعة</td>
+                                        <td><span class="status status-active">مكتمل</span></td>
+                                        <td>18/10/2025</td>
+                                    </tr>
+                                    <tr>
+                                        <td>إعداد القوائم المالية</td>
+                                        <td>ميزان المراجعة</td>
+                                        <td>قائمة الدخل</td>
+                                        <td><span class="status status-pending">قيد التنفيذ</span></td>
+                                        <td>18/10/2025</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- صفحات أخرى -->
+                <div id="employees" class="page">
+                    <div class="page-title">
+                        <h1>الموظفين والمناديب</h1>
+                        <button class="btn btn-primary" id="addEmployeeBtn"><i class="fas fa-plus"></i> إضافة موظف</button>
+                    </div>
+                    <!-- محتوى الصفحة -->
+                </div>
+
+                <div id="vehicles" class="page">
+                    <div class="page-title">
+                        <h1>الأسطول والمركبات</h1>
+                        <button class="btn btn-primary" id="addVehicleBtn"><i class="fas fa-plus"></i> إضافة مركبة</button>
+                    </div>
+                    <!-- محتوى الصفحة -->
+                </div>
+
+                <div id="petrol" class="page">
+                    <div class="page-title">
+                        <h1>شرائح البترول</h1>
+                        <button class="btn btn-primary" id="addPetrolCardBtn"><i class="fas fa-plus"></i> إضافة شريحة</button>
+                    </div>
+                    <!-- محتوى الصفحة -->
+                </div>
+
+                <div id="advances" class="page">
+                    <div class="page-title">
+                        <h1>إدارة السلفيات</h1>
+                        <button class="btn btn-primary" id="addAdvanceBtn"><i class="fas fa-plus"></i> طلب سلفية</button>
+                    </div>
+                    <!-- محتوى الصفحة -->
+                </div>
+
+                <div id="tasks" class="page">
+                    <div class="page-title">
+                        <h1>المهام والتذكيرات</h1>
+                        <button class="btn btn-primary" id="addTaskBtn2"><i class="fas fa-plus"></i> مهمة جديدة</button>
+                    </div>
+                    <!-- محتوى الصفحة -->
+                </div>
+
+                <div id="reports" class="page">
+                    <div class="page-title">
+                        <h1>التقارير</h1>
+                        <button class="btn btn-success" id="exportReportsBtn"><i class="fas fa-file-pdf"></i> تصدير PDF</button>
+                    </div>
+                    <!-- محتوى الصفحة -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- نموذج إضافة قيد جديد -->
+    <div class="modal" id="journalModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="journalModalTitle">إضافة قيد جديد في اليومية</h3>
+                <button class="btn btn-danger btn-sm" id="closeJournalModal"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="journalDate">تاريخ القيد</label>
+                    <input type="date" id="journalDate" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label for="journalDescription">وصف القيد</label>
+                    <input type="text" id="journalDescription" class="form-control" placeholder="أدخل وصف القيد">
+                </div>
+                <div class="form-group">
+                    <label for="journalProject">المشروع</label>
+                    <select id="journalProject" class="form-control">
+                        <option value="">اختر المشروع</option>
+                        <option value="نون">نون</option>
+                        <option value="كيتا">كيتا</option>
+                        <option value="فيديكس">فيديكس</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="journalDebit">المدين</label>
+                    <input type="number" id="journalDebit" class="form-control" placeholder="المبلغ المدين">
+                </div>
+                <div class="form-group">
+                    <label for="journalCredit">الدائن</label>
+                    <input type="number" id="journalCredit" class="form-control" placeholder="المبلغ الدائن">
+                </div>
+                <div class="form-actions">
+                    <button class="btn btn-danger" id="cancelJournalBtn">إلغاء</button>
+                    <button class="btn btn-primary" id="saveJournalBtn">حفظ القيد</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // بيانات تجريبية للنظام
+        const systemData = {
+            projects: [
+                { name: "نون", code: "NOON", manager: "أحمد محمد", employees: 8, vehicles: 5, status: "active" },
+                { name: "كيتا", code: "KITA", manager: "محمد علي", employees: 6, vehicles: 4, status: "active" },
+                { name: "فيديكس", code: "FEDEX", manager: "خالد سعد", employees: 5, vehicles: 3, status: "active" }
+            ],
+            journalEntries: [
+                { id: "J-2025-001", date: "18/10/2025", description: "صرف رواتب شهر أكتوبر", debit: 120000, credit: 120000, project: "نون" },
+                { id: "J-2025-002", date: "17/10/2025", description: "شراء وقود للمركبات", debit: 45000, credit: 45000, project: "كيتا" },
+                { id: "J-2025-003", date: "16/10/2025", description: "إيرادات توصيل شهرية", debit: 350000, credit: 350000, project: "فيديكس" }
+            ],
+            ledgerAccounts: [
+                { account: "101", name: "النقدية", debit: 250000, credit: 180000, balance: 70000, type: "مدين" },
+                { account: "201", name: "الذمم المدينة", debit: 120000, credit: 80000, balance: 40000, type: "مدين" },
+                { account: "301", name: "إيرادات التوصيل", debit: 0, credit: 650000, balance: 650000, type: "دائن" },
+                { account: "401", name: "مصاريف رواتب", debit: 320000, credit: 0, balance: 320000, type: "مدين" }
+            ]
+        };
+
+        // تبديل الصفحات في القائمة الجانبية
+        document.querySelectorAll('.menu-item').forEach(item => {
+            item.addEventListener('click', function() {
+                document.querySelectorAll('.menu-item').forEach(i => i.classList.remove('active'));
+                this.classList.add('active');
+                
+                document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+                const pageId = this.getAttribute('data-page');
+                document.getElementById(pageId).classList.add('active');
+            });
+        });
+
+        // تبديل تبويبات المحاسبة
+        document.querySelectorAll('.accounting-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.accounting-tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                
+                document.querySelectorAll('.accounting-content').forEach(content => content.classList.remove('active'));
+                const tabId = this.getAttribute('data-tab');
+                document.getElementById(`${tabId}-content`).classList.add('active');
+            });
+        });
+
+        // فتح وإغلاق نموذج القيد
+        const journalModal = document.getElementById('journalModal');
+        const addJournalEntryBtn = document.getElementById('addJournalEntryBtn');
+        const closeJournalModal = document.getElementById('closeJournalModal');
+        const cancelJournalBtn = document.getElementById('cancelJournalBtn');
+        const saveJournalBtn = document.getElementById('saveJournalBtn');
+
+        addJournalEntryBtn.addEventListener('click', () => {
+            journalModal.classList.add('active');
+        });
+
+        closeJournalModal.addEventListener('click', () => {
+            journalModal.classList.remove('active');
+        });
+
+        cancelJournalBtn.addEventListener('click', () => {
+            journalModal.classList.remove('active');
+        });
+
+        saveJournalBtn.addEventListener('click', () => {
+            const journalDate = document.getElementById('journalDate').value;
+            const journalDescription = document.getElementById('journalDescription').value;
+            const journalProject = document.getElementById('journalProject').value;
+            const journalDebit = document.getElementById('journalDebit').value;
+            const journalCredit = document.getElementById('journalCredit').value;
+            
+            if (journalDate && journalDescription && journalProject && journalDebit && journalCredit) {
+                alert(`تم إضافة القيد "${journalDescription}" بنجاح!`);
+                journalModal.classList.remove('active');
+                // إعادة تعيين الحقول
+                document.getElementById('journalDate').value = '';
+                document.getElementById('journalDescription').value = '';
+                document.getElementById('journalProject').value = '';
+                document.getElementById('journalDebit').value = '';
+                document.getElementById('journalCredit').value = '';
+            } else {
+                alert('يرجى ملء جميع الحقول المطلوبة!');
+            }
+        });
+
+        // أزرار التصدير
+        document.getElementById('exportProjectsBtn').addEventListener('click', () => {
+            alert('جارٍ تصدير بيانات المشاريع...');
+        });
+
+        document.getElementById('exportJournalBtn').addEventListener('click', () => {
+            alert('جارٍ تصدير دفتر اليومية...');
+        });
+
+        document.getElementById('exportLedgerBtn').addEventListener('click', () => {
+            alert('جارٍ تصدير دفتر الأستاذ...');
+        });
+
+        document.getElementById('exportTrialBalanceBtn').addEventListener('click', () => {
+            alert('جارٍ تصدير ميزان المراجعة...');
+        });
+
+        document.getElementById('exportReportsBtn').addEventListener('click', () => {
+            alert('جارٍ تصدير التقرير بصيغة PDF...');
+        });
+
+        // أزرار الإضافة
+        document.getElementById('addProjectBtn').addEventListener('click', () => {
+            alert('فتح نموذج إضافة مشروع جديد');
+        });
+
+        document.getElementById('addEmployeeBtn').addEventListener('click', () => {
+            alert('فتح نموذج إضافة موظف جديد');
+        });
+
+        document.getElementById('addVehicleBtn').addEventListener('click', () => {
+            alert('فتح نموذج إضافة مركبة جديدة');
+        });
+
+        document.getElementById('addPetrolCardBtn').addEventListener('click', () => {
+            alert('فتح نموذج إضافة شريحة بترول جديدة');
+        });
+
+        document.getElementById('addAdvanceBtn').addEventListener('click', () => {
+            alert('فتح نموذج طلب سلفية جديدة');
+        });
+
+        document.getElementById('addTaskBtn').addEventListener('click', () => {
+            alert('فتح نموذج إضافة مهمة جديدة');
+        });
+
+        document.getElementById('addTaskBtn2').addEventListener('click', () => {
+            alert('فتح نموذج إضافة مهمة جديدة');
+        });
+
+        // أزرار التعديل والحذف
+        document.querySelectorAll('.edit-project').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const projectName = this.closest('tr').querySelector('td:first-child').textContent;
+                alert(`فتح نموذج تعديل المشروع: ${projectName}`);
+            });
+        });
+
+        document.querySelectorAll('.delete-project').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const projectName = this.closest('tr').querySelector('td:first-child').textContent;
+                if (confirm(`هل أنت متأكد من حذف المشروع "${projectName}"؟`)) {
+                    alert(`تم حذف المشروع "${projectName}" بنجاح!`);
+                }
+            });
+        });
+
+        document.querySelectorAll('.edit-journal').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const journalDesc = this.closest('tr').querySelector('td:nth-child(3)').textContent;
+                alert(`فتح نموذج تعديل القيد: ${journalDesc}`);
+            });
+        });
+
+        document.querySelectorAll('.delete-journal').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const journalDesc = this.closest('tr').querySelector('td:nth-child(3)').textContent;
+                if (confirm(`هل أنت متأكد من حذف القيد "${journalDesc}"؟`)) {
+                    alert(`تم حذف القيد "${journalDesc}" بنجاح!`);
+                }
+            });
+        });
+
+        document.querySelectorAll('.edit-task').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const taskName = this.closest('tr').querySelector('td:first-child').textContent;
+                alert(`فتح نموذج تعديل المهمة: ${taskName}`);
+            });
+        });
+
+        document.querySelectorAll('.delete-task').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const taskName = this.closest('tr').querySelector('td:first-child').textContent;
+                if (confirm(`هل أنت متأكد من حذف المهمة "${taskName}"؟`)) {
+                    alert(`تم حذف المهمة "${taskName}" بنجاح!`);
+                }
+            });
+        });
+
+        // تحميل البيانات عند بدء التشغيل
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log("تم تحميل بيانات النظام:", systemData);
+        });
+    </script>
+</body>
+</html>
