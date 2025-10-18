@@ -1181,12 +1181,170 @@
         </div>
     </div>
 
-    <!-- نموذج إضافة قيد جديد -->
+    <!-- نماذج الإضافة -->
+    <div class="modal" id="projectModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>إضافة مشروع جديد</h3>
+                <button class="btn btn-danger btn-sm close-modal"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="projectName">اسم المشروع</label>
+                    <input type="text" id="projectName" class="form-control" placeholder="أدخل اسم المشروع">
+                </div>
+                <div class="form-group">
+                    <label for="projectCode">كود المشروع</label>
+                    <input type="text" id="projectCode" class="form-control" placeholder="أدخل كود المشروع">
+                </div>
+                <div class="form-group">
+                    <label for="projectManager">مدير المشروع</label>
+                    <select id="projectManager" class="form-control">
+                        <option value="">اختر مدير المشروع</option>
+                        <option value="أحمد محمد">أحمد محمد</option>
+                        <option value="محمد علي">محمد علي</option>
+                        <option value="خالد سعد">خالد سعد</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button class="btn btn-danger close-modal">إلغاء</button>
+                    <button class="btn btn-primary" id="saveProjectBtn">حفظ المشروع</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="employeeModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>إضافة موظف جديد</h3>
+                <button class="btn btn-danger btn-sm close-modal"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="employeeName">اسم الموظف</label>
+                    <input type="text" id="employeeName" class="form-control" placeholder="أدخل اسم الموظف">
+                </div>
+                <div class="form-group">
+                    <label for="employeeType">نوع الموظف</label>
+                    <select id="employeeType" class="form-control">
+                        <option value="">اختر نوع الموظف</option>
+                        <option value="مندوب">مندوب</option>
+                        <option value="مشرف">مشرف</option>
+                        <option value="مدير مشروع">مدير مشروع</option>
+                        <option value="موظف إداري">موظف إداري</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="employeePhone">رقم الهاتف</label>
+                    <input type="text" id="employeePhone" class="form-control" placeholder="أدخل رقم الهاتف">
+                </div>
+                <div class="form-actions">
+                    <button class="btn btn-danger close-modal">إلغاء</button>
+                    <button class="btn btn-primary" id="saveEmployeeBtn">حفظ الموظف</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="vehicleModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>إضافة مركبة جديدة</h3>
+                <button class="btn btn-danger btn-sm close-modal"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="vehicleType">نوع المركبة</label>
+                    <select id="vehicleType" class="form-control">
+                        <option value="">اختر نوع المركبة</option>
+                        <option value="سيدان">سيدان</option>
+                        <option value="SUV">SUV</option>
+                        <option value="فان">فان</option>
+                        <option value="شاحنة">شاحنة</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="vehicleBrand">الماركة</label>
+                    <input type="text" id="vehicleBrand" class="form-control" placeholder="أدخل الماركة">
+                </div>
+                <div class="form-group">
+                    <label for="vehicleModel">الموديل</label>
+                    <input type="text" id="vehicleModel" class="form-control" placeholder="أدخل الموديل">
+                </div>
+                <div class="form-actions">
+                    <button class="btn btn-danger close-modal">إلغاء</button>
+                    <button class="btn btn-primary" id="saveVehicleBtn">حفظ المركبة</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="petrolModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>إضافة شريحة بترول جديدة</h3>
+                <button class="btn btn-danger btn-sm close-modal"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="petrolCompany">شركة البترول</label>
+                    <select id="petrolCompany" class="form-control">
+                        <option value="">اختر شركة البترول</option>
+                        <option value="بترولين">بترولين</option>
+                        <option value="وقود">وقود</option>
+                        <option value="الدريس">الدريس</option>
+                        <option value="نور">نور</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="petrolNumber">رقم الشريحة</label>
+                    <input type="text" id="petrolNumber" class="form-control" placeholder="أدخل رقم الشريحة">
+                </div>
+                <div class="form-group">
+                    <label for="petrolLimit">الحد الشهري</label>
+                    <input type="number" id="petrolLimit" class="form-control" placeholder="أدخل الحد الشهري">
+                </div>
+                <div class="form-actions">
+                    <button class="btn btn-danger close-modal">إلغاء</button>
+                    <button class="btn btn-primary" id="savePetrolBtn">حفظ الشريحة</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="taskModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>إضافة مهمة جديدة</h3>
+                <button class="btn btn-danger btn-sm close-modal"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="taskTitle">عنوان المهمة</label>
+                    <input type="text" id="taskTitle" class="form-control" placeholder="أدخل عنوان المهمة">
+                </div>
+                <div class="form-group">
+                    <label for="taskDescription">وصف المهمة</label>
+                    <textarea id="taskDescription" class="form-control" placeholder="أدخل وصف المهمة" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="taskDueDate">الموعد النهائي</label>
+                    <input type="date" id="taskDueDate" class="form-control">
+                </div>
+                <div class="form-actions">
+                    <button class="btn btn-danger close-modal">إلغاء</button>
+                    <button class="btn btn-primary" id="saveTaskBtn">حفظ المهمة</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <div class="modal" id="journalModal">
         <div class="modal-content">
             <div class="modal-header">
-                <h3 id="journalModalTitle">إضافة قيد جديد في اليومية</h3>
-                <button class="btn btn-danger btn-sm" id="closeJournalModal"><i class="fas fa-times"></i></button>
+                <h3>إضافة قيد جديد في اليومية</h3>
+                <button class="btn btn-danger btn-sm close-modal"><i class="fas fa-times"></i></button>
             </div>
             <div class="modal-body">
                 <div class="form-group">
@@ -1215,7 +1373,7 @@
                     <input type="number" id="journalCredit" class="form-control" placeholder="المبلغ الدائن">
                 </div>
                 <div class="form-actions">
-                    <button class="btn btn-danger" id="cancelJournalBtn">إلغاء</button>
+                    <button class="btn btn-danger close-modal">إلغاء</button>
                     <button class="btn btn-primary" id="saveJournalBtn">حفظ القيد</button>
                 </div>
             </div>
@@ -1229,17 +1387,6 @@
                 { name: "نون", code: "NOON", manager: "أحمد محمد", employees: 8, vehicles: 5, status: "active" },
                 { name: "كيتا", code: "KITA", manager: "محمد علي", employees: 6, vehicles: 4, status: "active" },
                 { name: "فيديكس", code: "FEDEX", manager: "خالد سعد", employees: 5, vehicles: 3, status: "active" }
-            ],
-            journalEntries: [
-                { id: "J-2025-001", date: "18/10/2025", description: "صرف رواتب شهر أكتوبر", debit: 120000, credit: 120000, project: "نون" },
-                { id: "J-2025-002", date: "17/10/2025", description: "شراء وقود للمركبات", debit: 45000, credit: 45000, project: "كيتا" },
-                { id: "J-2025-003", date: "16/10/2025", description: "إيرادات توصيل شهرية", debit: 350000, credit: 350000, project: "فيديكس" }
-            ],
-            ledgerAccounts: [
-                { account: "101", name: "النقدية", debit: 250000, credit: 180000, balance: 70000, type: "مدين" },
-                { account: "201", name: "الذمم المدينة", debit: 120000, credit: 80000, balance: 40000, type: "مدين" },
-                { account: "301", name: "إيرادات التوصيل", debit: 0, credit: 650000, balance: 650000, type: "دائن" },
-                { account: "401", name: "مصاريف رواتب", debit: 320000, credit: 0, balance: 320000, type: "مدين" }
             ]
         };
 
@@ -1267,36 +1414,146 @@
             });
         });
 
-        // فتح وإغلاق نموذج القيد
-        const journalModal = document.getElementById('journalModal');
-        const addJournalEntryBtn = document.getElementById('addJournalEntryBtn');
-        const closeJournalModal = document.getElementById('closeJournalModal');
-        const cancelJournalBtn = document.getElementById('cancelJournalBtn');
-        const saveJournalBtn = document.getElementById('saveJournalBtn');
+        // إدارة النماذج
+        const modals = {
+            project: document.getElementById('projectModal'),
+            employee: document.getElementById('employeeModal'),
+            vehicle: document.getElementById('vehicleModal'),
+            petrol: document.getElementById('petrolModal'),
+            task: document.getElementById('taskModal'),
+            journal: document.getElementById('journalModal')
+        };
 
-        addJournalEntryBtn.addEventListener('click', () => {
-            journalModal.classList.add('active');
+        // فتح النماذج
+        document.getElementById('addProjectBtn').addEventListener('click', () => {
+            modals.project.classList.add('active');
         });
 
-        closeJournalModal.addEventListener('click', () => {
-            journalModal.classList.remove('active');
+        document.getElementById('addEmployeeBtn').addEventListener('click', () => {
+            modals.employee.classList.add('active');
         });
 
-        cancelJournalBtn.addEventListener('click', () => {
-            journalModal.classList.remove('active');
+        document.getElementById('addVehicleBtn').addEventListener('click', () => {
+            modals.vehicle.classList.add('active');
         });
 
-        saveJournalBtn.addEventListener('click', () => {
-            const journalDate = document.getElementById('journalDate').value;
-            const journalDescription = document.getElementById('journalDescription').value;
-            const journalProject = document.getElementById('journalProject').value;
-            const journalDebit = document.getElementById('journalDebit').value;
-            const journalCredit = document.getElementById('journalCredit').value;
+        document.getElementById('addPetrolCardBtn').addEventListener('click', () => {
+            modals.petrol.classList.add('active');
+        });
+
+        document.getElementById('addTaskBtn').addEventListener('click', () => {
+            modals.task.classList.add('active');
+        });
+
+        document.getElementById('addTaskBtn2').addEventListener('click', () => {
+            modals.task.classList.add('active');
+        });
+
+        document.getElementById('addJournalEntryBtn').addEventListener('click', () => {
+            modals.journal.classList.add('active');
+        });
+
+        // إغلاق النماذج
+        document.querySelectorAll('.close-modal').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.modal').forEach(modal => {
+                    modal.classList.remove('active');
+                });
+            });
+        });
+
+        // حفظ البيانات
+        document.getElementById('saveProjectBtn').addEventListener('click', () => {
+            const name = document.getElementById('projectName').value;
+            const code = document.getElementById('projectCode').value;
+            const manager = document.getElementById('projectManager').value;
             
-            if (journalDate && journalDescription && journalProject && journalDebit && journalCredit) {
-                alert(`تم إضافة القيد "${journalDescription}" بنجاح!`);
-                journalModal.classList.remove('active');
+            if (name && code && manager) {
+                alert(`تم إضافة المشروع "${name}" بنجاح!`);
+                modals.project.classList.remove('active');
                 // إعادة تعيين الحقول
+                document.getElementById('projectName').value = '';
+                document.getElementById('projectCode').value = '';
+                document.getElementById('projectManager').value = '';
+            } else {
+                alert('يرجى ملء جميع الحقول المطلوبة!');
+            }
+        });
+
+        document.getElementById('saveEmployeeBtn').addEventListener('click', () => {
+            const name = document.getElementById('employeeName').value;
+            const type = document.getElementById('employeeType').value;
+            const phone = document.getElementById('employeePhone').value;
+            
+            if (name && type && phone) {
+                alert(`تم إضافة الموظف "${name}" بنجاح!`);
+                modals.employee.classList.remove('active');
+                document.getElementById('employeeName').value = '';
+                document.getElementById('employeeType').value = '';
+                document.getElementById('employeePhone').value = '';
+            } else {
+                alert('يرجى ملء جميع الحقول المطلوبة!');
+            }
+        });
+
+        document.getElementById('saveVehicleBtn').addEventListener('click', () => {
+            const type = document.getElementById('vehicleType').value;
+            const brand = document.getElementById('vehicleBrand').value;
+            const model = document.getElementById('vehicleModel').value;
+            
+            if (type && brand && model) {
+                alert(`تم إضافة المركبة "${brand} ${model}" بنجاح!`);
+                modals.vehicle.classList.remove('active');
+                document.getElementById('vehicleType').value = '';
+                document.getElementById('vehicleBrand').value = '';
+                document.getElementById('vehicleModel').value = '';
+            } else {
+                alert('يرجى ملء جميع الحقول المطلوبة!');
+            }
+        });
+
+        document.getElementById('savePetrolBtn').addEventListener('click', () => {
+            const company = document.getElementById('petrolCompany').value;
+            const number = document.getElementById('petrolNumber').value;
+            const limit = document.getElementById('petrolLimit').value;
+            
+            if (company && number && limit) {
+                alert(`تم إضافة الشريحة "${number}" بنجاح!`);
+                modals.petrol.classList.remove('active');
+                document.getElementById('petrolCompany').value = '';
+                document.getElementById('petrolNumber').value = '';
+                document.getElementById('petrolLimit').value = '';
+            } else {
+                alert('يرجى ملء جميع الحقول المطلوبة!');
+            }
+        });
+
+        document.getElementById('saveTaskBtn').addEventListener('click', () => {
+            const title = document.getElementById('taskTitle').value;
+            const description = document.getElementById('taskDescription').value;
+            const dueDate = document.getElementById('taskDueDate').value;
+            
+            if (title && description && dueDate) {
+                alert(`تم إضافة المهمة "${title}" بنجاح!`);
+                modals.task.classList.remove('active');
+                document.getElementById('taskTitle').value = '';
+                document.getElementById('taskDescription').value = '';
+                document.getElementById('taskDueDate').value = '';
+            } else {
+                alert('يرجى ملء جميع الحقول المطلوبة!');
+            }
+        });
+
+        document.getElementById('saveJournalBtn').addEventListener('click', () => {
+            const date = document.getElementById('journalDate').value;
+            const description = document.getElementById('journalDescription').value;
+            const project = document.getElementById('journalProject').value;
+            const debit = document.getElementById('journalDebit').value;
+            const credit = document.getElementById('journalCredit').value;
+            
+            if (date && description && project && debit && credit) {
+                alert(`تم إضافة القيد "${description}" بنجاح!`);
+                modals.journal.classList.remove('active');
                 document.getElementById('journalDate').value = '';
                 document.getElementById('journalDescription').value = '';
                 document.getElementById('journalProject').value = '';
@@ -1326,35 +1583,6 @@
 
         document.getElementById('exportReportsBtn').addEventListener('click', () => {
             alert('جارٍ تصدير التقرير بصيغة PDF...');
-        });
-
-        // أزرار الإضافة
-        document.getElementById('addProjectBtn').addEventListener('click', () => {
-            alert('فتح نموذج إضافة مشروع جديد');
-        });
-
-        document.getElementById('addEmployeeBtn').addEventListener('click', () => {
-            alert('فتح نموذج إضافة موظف جديد');
-        });
-
-        document.getElementById('addVehicleBtn').addEventListener('click', () => {
-            alert('فتح نموذج إضافة مركبة جديدة');
-        });
-
-        document.getElementById('addPetrolCardBtn').addEventListener('click', () => {
-            alert('فتح نموذج إضافة شريحة بترول جديدة');
-        });
-
-        document.getElementById('addAdvanceBtn').addEventListener('click', () => {
-            alert('فتح نموذج طلب سلفية جديدة');
-        });
-
-        document.getElementById('addTaskBtn').addEventListener('click', () => {
-            alert('فتح نموذج إضافة مهمة جديدة');
-        });
-
-        document.getElementById('addTaskBtn2').addEventListener('click', () => {
-            alert('فتح نموذج إضافة مهمة جديدة');
         });
 
         // أزرار التعديل والحذف
